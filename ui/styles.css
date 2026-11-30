@@ -429,6 +429,54 @@ body,
   cursor: pointer;
 }
 
+.version-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.version-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.version-btn.has-update {
+  border-color: var(--accent);
+  background: var(--bg-info);
+  color: var(--text-info);
+}
+
+.update-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.release-notes {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  font-family: var(--font-family);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 160px;
+  overflow-y: auto;
+  color: var(--text-secondary);
+}
+
 .switch input:disabled + .slider {
   opacity: 0.45;
   cursor: not-allowed;

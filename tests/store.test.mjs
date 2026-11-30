@@ -279,6 +279,15 @@ test('MCP server protocol, visibility, global toggles, and non-destructive proje
     });
     assert.equal(langRes.result.isError, undefined);
     assert.equal(langRes.result.structuredContent.snapshot.language, 'ar');
+
+    // 13. Persist update settings
+    const updRes = await sendJsonRpc(child, 14, 'tools/call', {
+      name: 'loadout_set_update_settings',
+      arguments: { autoCheck: false, autoUpdate: true },
+    });
+    assert.equal(updRes.result.isError, undefined);
+    assert.equal(updRes.result.structuredContent.update.autoCheck, false);
+    assert.equal(updRes.result.structuredContent.update.autoUpdate, true);
   } finally {
     child.kill();
     fs.rmSync(tmpHome, { recursive: true, force: true });

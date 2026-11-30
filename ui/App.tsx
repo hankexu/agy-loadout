@@ -9,6 +9,7 @@ import {
 import { LoadoutClient } from './mcpClient';
 import { GlobalTab } from './components/GlobalTab';
 import { ProjectsTab } from './components/ProjectsTab';
+import { UpdateModal } from './components/UpdateModal';
 
 type MainTab = 'global' | 'projects';
 
@@ -21,8 +22,12 @@ export const App: React.FC = () => {
   const [selectedProjectPath, setSelectedProjectPath] = useState<string | null>(null);
   const [projectDetail, setProjectDetail] = useState<ProjectDetail | null>(null);
   const [busy, setBusy] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [applyingUpdate, setApplyingUpdate] = useState(false);
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const autoCheckedRef = useRef(false);
 
   const activeLocale = useMemo(
     () => resolveLocale(languagePref, hostLocale),
@@ -157,6 +162,75 @@ export const App: React.FC = () => {
       );
       applySnapshot(res.snapshot);
     });
+  };
+
+  // Trigger non-blocking auto-check once after initial snapshot loads
+  useEffect(() => {
+    if (!snapshot || autoCheckedRef.current) return;
+    autoCheckedRef.current = true;
+    if (!snapshot.update?.autoCheck) return;
+    const client = clientRef.current;
+    if (!client) return;
+    void client
+      .callTool<{ snapshot: GlobalSnapshot }>('loadout_check_update', { force: false })
+      .then((res) => {
+        if (res.snapshot) applySnapshot(res.snapshot);
+      })
+      .catch(() => {
+        // silent on background auto-check failure
+      });
+  }, [snapshot, applySnapshot]);
+
+  const handleCheckUpdate = async () => {
+    const client = clientRef.current;
+    if (!client) return;
+    setCheckingUpdate(true);
+    setError(null);
+    try {
+      const res = await client.callTool<{ snapshot: GlobalSnapshot }>('loadout_check_update', {
+        force: true,
+      });
+      if (res.snapshot) applySnapshot(res.snapshot);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
+  const handleApplyUpdate = async () => {
+    const client = clientRef.current;
+    if (!client) return;
+    setApplyingUpdate(true);
+    setError(null);
+    try {
+      const res = await client.callTool<{ snapshot: GlobalSnapshot }>('loadout_apply_update', {});
+      if (res.snapshot) {
+        applySnapshot(res.snapshot);
+        if (res.snapshot.update.latestVersion) {
+          setNotice(t('updateInstalledBanner', { version: res.snapshot.update.latestVersion }));
+        }
+      }
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setApplyingUpdate(false);
+    }
+  };
+
+  const handleToggleUpdateSetting = async (patch: { autoCheck?: boolean; autoUpdate?: boolean }) => {
+    const client = clientRef.current;
+    if (!client) return;
+    setError(null);
+    try {
+      const res = await client.callTool<{ snapshot: GlobalSnapshot }>(
+        'loadout_set_update_settings',
+        patch,
+      );
+      if (res.snapshot) applySnapshot(res.snapshot);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
   };
 
   const handleToggleMcp = (name: string, enable: boolean) =>
@@ -323,6 +397,15 @@ export const App: React.FC = () => {
               <span className="stat-pill">
                 {t('statGlobalPlugin')} <strong>{snapshot.counts.globalPlugins}</strong>
               </span>
+              <button
+                type="button"
+                className={`version-btn ${snapshot.update.hasUpdate ? 'has-update' : ''}`}
+                title={t('updateTitle')}
+                onClick={() => setShowUpdateModal(true)}
+              >
+                {snapshot.update.hasUpdate && <span className="update-dot" />}
+                v{snapshot.update.currentVersion}
+              </button>
             </>
           )}
           <select
@@ -360,6 +443,24 @@ export const App: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {snapshot?.update.hasUpdate && snapshot.update.status !== 'updated' && snapshot.update.latestVersion && (
+        <div className="banner banner-info">
+          <span>{t('updateAvailableBanner', { version: snapshot.update.latestVersion })}</span>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button
+              className="btn btn-sm btn-primary"
+              disabled={applyingUpdate}
+              onClick={handleApplyUpdate}
+            >
+              {applyingUpdate ? t('updateUpdating') : t('updateApplyNow')}
+            </button>
+            <button className="btn btn-sm" onClick={() => setShowUpdateModal(true)}>
+              {t('updateTitle')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {error && (
         <div className="banner banner-error">
@@ -406,6 +507,21 @@ export const App: React.FC = () => {
           onAddProjectMcp={handleAddProjectMcp}
           onDeleteProjectMcp={handleDeleteProjectMcp}
           onDeleteProjectSkill={handleDeleteProjectSkill}
+        />
+      )}
+
+      {showUpdateModal && snapshot && (
+        <UpdateModal
+          update={snapshot.update}
+          checking={checkingUpdate}
+          updating={applyingUpdate}
+          canOpenLinks={Boolean(clientRef.current?.canOpenLinks())}
+          t={t}
+          onClose={() => setShowUpdateModal(false)}
+          onCheckNow={handleCheckUpdate}
+          onApplyUpdate={handleApplyUpdate}
+          onToggleSetting={handleToggleUpdateSetting}
+          onOpenReleaseLink={(url) => void clientRef.current?.openLink(url)}
         />
       )}
     </div>

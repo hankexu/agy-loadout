@@ -55,6 +55,20 @@ export class LoadoutClient {
     if (ctx?.locale && this.onHostLocale) this.onHostLocale(ctx.locale);
   }
 
+  canOpenLinks(): boolean {
+    try {
+      return Boolean(this.app.getHostCapabilities()?.openLinks);
+    } catch {
+      return false;
+    }
+  }
+
+  async openLink(url: string): Promise<void> {
+    if (this.canOpenLinks()) {
+      await this.app.openLink({ url });
+    }
+  }
+
   async callTool<T = ToolPayload>(name: string, args: Record<string, unknown> = {}): Promise<T> {
     const result = await this.app.callServerTool({ name, arguments: args });
     if (result.isError) {

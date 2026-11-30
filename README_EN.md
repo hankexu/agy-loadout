@@ -37,6 +37,7 @@
   - **Non-Destructive Merge**: Updates only the optional-library entry in `.agents/plugins.json` and `.agents/skills.json`, keeping your `inherits` and custom `entries` intact.
   - **Native `.agents/` Support**: Inspects native `.agents/plugins/` and `.agents/skills/`, with support for adding/deleting project-exclusive MCP servers and deleting project-native skills.
 - **11 Languages + RTL Support**: Built-in support for Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, Portuguese, French, German, Russian, and Arabic (with full `dir="rtl"` layout), auto-syncing with Antigravity's host locale.
+- **Update Checking & Auto-Update**: Built-in GitHub Releases version check (with 6-hour caching), header version pill, release notes preview, one-click in-app update, and configurable auto-check / auto-update switches.
 - **Safe File Operations**: Atomic JSON writes and automatic one-time `.agy-loadout.bak` backup before mutating `~/.gemini/config/mcp_config.json`.
 
 ---

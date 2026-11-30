@@ -37,6 +37,7 @@
   - **无损合并写入**：仅更新 `.agents/plugins.json` 与 `.agents/skills.json` 中指向可选仓库的条目，完整保留你手写的 `inherits` 与其他自定义 `entries`；取消勾选为空时自动清理。
   - **项目专属配置**：直接扫描项目原生的 `.agents/plugins/` 与 `.agents/skills/`，支持新建/删除项目专属 MCP 及删除项目原生 Skill。
 - **11 种界面语言 + RTL 适配**：内置简体中文、繁體中文、English、日本語、한국어、Español、Português、Français、Deutsch、Русский、العربية（含 `dir="rtl"` 镜像排版），自动跟随 Antigravity 宿主语言并持久化用户选择。
+- **更新检测与自动更新**：内置 GitHub Releases 版本检测（6 小时缓存防限流）、顶部版本徽章与更新日志预览，支持面板内一键热更新及可选的「自动检查更新 / 发现新版本自动更新」开关。
 - **安全写入保障**：所有 JSON 写入均采用原子写入；首次改动 `~/.gemini/config/mcp_config.json` 自动生成 `.agy-loadout.bak` 备份。
 
 ---

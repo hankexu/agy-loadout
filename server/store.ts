@@ -26,6 +26,7 @@ import {
   parseSkillFrontmatter,
   readJsonSafe,
 } from './fs-utils.js';
+import { PluginUpdater } from './updater.js';
 
 interface McpConfigFile {
   mcpServers?: Record<string, McpServerConfig>;
@@ -57,6 +58,10 @@ const OPTIONAL_SKILLS_REL = '~/.gemini/optional-skills';
 export interface LoadoutStoreOptions {
   homeDir?: string;
   dataDir?: string;
+  installDir?: string;
+  currentVersion?: string;
+  releaseApiUrl?: string;
+  downloadBaseUrl?: string;
 }
 
 export class LoadoutStore {
@@ -71,6 +76,7 @@ export class LoadoutStore {
   readonly optionalSkillsDir: string;
   readonly projectsStorePath: string;
   readonly settingsPath: string;
+  readonly updater: PluginUpdater;
 
   constructor(options: LoadoutStoreOptions = {}) {
     this.homeDir = options.homeDir || os.homedir();
@@ -85,6 +91,13 @@ export class LoadoutStore {
       options.dataDir || path.join(this.homeDir, '.gemini', 'antigravity', 'plugin-data', 'agy-loadout');
     this.projectsStorePath = path.join(this.dataDir, 'projects.json');
     this.settingsPath = path.join(this.dataDir, 'settings.json');
+    this.updater = new PluginUpdater({
+      settingsPath: this.settingsPath,
+      installDir: options.installDir || path.join(this.globalPluginsDir, SELF_PLUGIN_DIR),
+      currentVersion: options.currentVersion,
+      releaseApiUrl: options.releaseApiUrl,
+      downloadBaseUrl: options.downloadBaseUrl,
+    });
   }
 
   getLanguage(): string {
@@ -108,6 +121,7 @@ export class LoadoutStore {
 
     return {
       language: this.getLanguage(),
+      update: this.updater.getUpdateInfo(),
       counts: {
         globalMcps: mcps.filter((m) => m.status === 'global').length,
         globalSkills: skills.filter((s) => s.status === 'global').length,

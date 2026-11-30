@@ -130,4 +130,23 @@ export interface Messages {
   noticeProjectMcpAdded: string;
   noticeProjectMcpDeleted: string;
   noticeProjectSkillDeleted: string;
+
+  // Update
+  updateTitle: string;
+  updateCurrentVersion: string;
+  updateLatestVersion: string;
+  updateCheckNow: string;
+  updateChecking: string;
+  updateApplyNow: string;
+  updateUpdating: string;
+  updateUpToDate: string;
+  updateAvailableBanner: string;
+  updateInstalledBanner: string;
+  updateAutoCheck: string;
+  updateAutoCheckDesc: string;
+  updateAutoUpdate: string;
+  updateAutoUpdateDesc: string;
+  updateReleaseNotes: string;
+  updateViewRelease: string;
+  updateLastChecked: string;
 }

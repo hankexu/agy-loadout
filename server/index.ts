@@ -46,7 +46,7 @@ function loadAppHtml(): string {
 const store = new LoadoutStore({ dataDir: parseDataDirArg() });
 
 const server = new Server(
-  { name: 'agy-loadout', version: '0.1.0' },
+  { name: 'agy-loadout', version: '0.2.0' },
   {
     capabilities: {
       tools: {},
@@ -138,6 +138,35 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           language: { type: 'string' },
         },
         required: ['language'],
+      },
+      _meta: APP_ONLY_META,
+    },
+    {
+      name: 'loadout_check_update',
+      description: 'Check GitHub Releases for a newer version of AGY Loadout.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          force: { type: 'boolean' },
+        },
+      },
+      _meta: APP_ONLY_META,
+    },
+    {
+      name: 'loadout_apply_update',
+      description: 'Download and install the latest prebuilt release of AGY Loadout.',
+      inputSchema: { type: 'object', properties: {} },
+      _meta: APP_ONLY_META,
+    },
+    {
+      name: 'loadout_set_update_settings',
+      description: 'Update autoCheck and autoUpdate preferences.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          autoCheck: { type: 'boolean' },
+          autoUpdate: { type: 'boolean' },
+        },
       },
       _meta: APP_ONLY_META,
     },
@@ -386,6 +415,31 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const parsed = z.object({ language: z.string() }).parse(args);
         const snapshot = store.setLanguage(parsed.language);
         return jsonResult('Updated language.', { snapshot });
+      }
+
+      case 'loadout_check_update': {
+        const parsed = z.object({ force: z.boolean().optional() }).parse(args);
+        const update = await store.updater.checkForUpdates({ force: parsed.force });
+        const snapshot = store.getSnapshot();
+        return jsonResult('Checked for updates.', { snapshot, update });
+      }
+
+      case 'loadout_apply_update': {
+        const update = await store.updater.applyUpdate();
+        const snapshot = store.getSnapshot();
+        return jsonResult('Applied update.', { snapshot, update });
+      }
+
+      case 'loadout_set_update_settings': {
+        const parsed = z
+          .object({
+            autoCheck: z.boolean().optional(),
+            autoUpdate: z.boolean().optional(),
+          })
+          .parse(args);
+        const update = store.updater.setSettings(parsed);
+        const snapshot = store.getSnapshot();
+        return jsonResult('Updated update settings.', { snapshot, update });
       }
 
       case 'loadout_toggle_global_mcp': {

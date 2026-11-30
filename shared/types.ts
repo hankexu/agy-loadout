@@ -86,8 +86,23 @@ export interface ProjectDetail {
   hasOtherSkillEntries: boolean;
 }
 
+export interface UpdateInfo {
+  currentVersion: string;
+  latestVersion: string | null;
+  hasUpdate: boolean;
+  releaseUrl: string;
+  releaseNotes: string;
+  publishedAt: string | null;
+  checkedAt: string | null;
+  autoCheck: boolean;
+  autoUpdate: boolean;
+  status: 'idle' | 'up_to_date' | 'update_available' | 'updated' | 'error';
+  error?: string;
+}
+
 export interface GlobalSnapshot {
   language: string;
+  update: UpdateInfo;
   counts: {
     globalMcps: number;
     globalSkills: number;
