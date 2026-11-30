@@ -10,6 +10,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'Actualizando...',
     tabGlobal: 'Global',
     tabProjects: 'Proyectos',
+    tabAbout: 'Acerca de',
     close: 'Cerrar',
     loadingConfig: 'Cargando configuración...',
     langAuto: 'Auto',
@@ -118,6 +119,12 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'Notas de la versión',
     updateViewRelease: 'Ver en GitHub',
     updateLastChecked: 'Última comprobación',
+
+    aboutAuthor: 'Autor',
+    aboutRepo: 'Repositorio GitHub',
+    aboutLicense: 'Licencia',
+    aboutOpenGithub: 'Abrir GitHub',
+    aboutPaths: 'Rutas de configuración local',
   },
 
   pt: {
@@ -129,6 +136,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'Atualizando...',
     tabGlobal: 'Global',
     tabProjects: 'Projetos',
+    tabAbout: 'Sobre',
     close: 'Fechar',
     loadingConfig: 'Carregando configuração...',
     langAuto: 'Auto',
@@ -237,6 +245,12 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'Notas da versão',
     updateViewRelease: 'Ver no GitHub',
     updateLastChecked: 'Última verificação',
+
+    aboutAuthor: 'Autor',
+    aboutRepo: 'Repositório GitHub',
+    aboutLicense: 'Licença',
+    aboutOpenGithub: 'Abrir GitHub',
+    aboutPaths: 'Diretórios locais',
   },
 
   fr: {
@@ -248,6 +262,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'Actualisation...',
     tabGlobal: 'Global',
     tabProjects: 'Projets',
+    tabAbout: 'À propos',
     close: 'Fermer',
     loadingConfig: 'Chargement de la configuration...',
     langAuto: 'Auto',
@@ -356,6 +371,12 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'Notes de version',
     updateViewRelease: 'Voir sur GitHub',
     updateLastChecked: 'Dernière vérification',
+
+    aboutAuthor: 'Auteur',
+    aboutRepo: 'Dépôt GitHub',
+    aboutLicense: 'Licence',
+    aboutOpenGithub: 'Ouvrir GitHub',
+    aboutPaths: 'Dossiers locaux',
   },
 
   de: {
@@ -367,6 +388,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'Aktualisiere...',
     tabGlobal: 'Global',
     tabProjects: 'Projekte',
+    tabAbout: 'Über',
     close: 'Schließen',
     loadingConfig: 'Konfiguration wird geladen...',
     langAuto: 'Auto',
@@ -475,6 +497,12 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'Versionshinweise',
     updateViewRelease: 'Auf GitHub ansehen',
     updateLastChecked: 'Zuletzt geprüft',
+
+    aboutAuthor: 'Autor',
+    aboutRepo: 'GitHub-Repository',
+    aboutLicense: 'Lizenz',
+    aboutOpenGithub: 'GitHub öffnen',
+    aboutPaths: 'Lokale Konfigurationspfade',
   },
 
   ru: {
@@ -486,6 +514,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'Обновление...',
     tabGlobal: 'Глобально',
     tabProjects: 'Проекты',
+    tabAbout: 'О плагине',
     close: 'Закрыть',
     loadingConfig: 'Загрузка конфигурации...',
     langAuto: 'Авто',
@@ -594,6 +623,12 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'Что нового',
     updateViewRelease: 'Открыть на GitHub',
     updateLastChecked: 'Последняя проверка',
+
+    aboutAuthor: 'Автор',
+    aboutRepo: 'Репозиторий GitHub',
+    aboutLicense: 'Лицензия',
+    aboutOpenGithub: 'Открыть GitHub',
+    aboutPaths: 'Локальные каталоги',
   },
 
   ar: {
@@ -605,6 +640,7 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     refreshing: 'جارٍ التحديث...',
     tabGlobal: 'الإدارة العامة',
     tabProjects: 'إعدادات المشاريع',
+    tabAbout: 'حول',
     close: 'إغلاق',
     loadingConfig: 'جارٍ تحميل الإعدادات...',
     langAuto: 'تلقائي',
@@ -713,5 +749,11 @@ export const LOCALES_WEST: Record<'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ar', Messa
     updateReleaseNotes: 'ملاحظات الإصدار',
     updateViewRelease: 'عرض على GitHub',
     updateLastChecked: 'آخر تحقق',
+
+    aboutAuthor: 'المطور',
+    aboutRepo: 'مستودع GitHub',
+    aboutLicense: 'الترخيص',
+    aboutOpenGithub: 'فتح GitHub',
+    aboutPaths: 'مسارات الإعدادات المحلية',
   },
 };

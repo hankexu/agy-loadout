@@ -6,7 +6,7 @@ import type { UpdateInfo } from '../shared/types.js';
 import { atomicWriteJson, readJsonSafe } from './fs-utils.js';
 
 export const DEFAULT_REPO_SLUG = 'hankexu/agy-loadout';
-export const FALLBACK_VERSION = '0.2.1';
+export const FALLBACK_VERSION = '0.2.2';
 const CHECK_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 export interface PersistedUpdateState {

@@ -9,9 +9,9 @@ import {
 import { LoadoutClient } from './mcpClient';
 import { GlobalTab } from './components/GlobalTab';
 import { ProjectsTab } from './components/ProjectsTab';
-import { UpdateModal } from './components/UpdateModal';
+import { AboutTab } from './components/AboutTab';
 
-type MainTab = 'global' | 'projects';
+type MainTab = 'global' | 'projects' | 'about';
 
 export const App: React.FC = () => {
   const clientRef = useRef<LoadoutClient | null>(null);
@@ -24,7 +24,6 @@ export const App: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [applyingUpdate, setApplyingUpdate] = useState(false);
-  const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const autoCheckedRef = useRef(false);
@@ -400,8 +399,8 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 className={`version-btn ${snapshot.update.hasUpdate ? 'has-update' : ''}`}
-                title={t('updateTitle')}
-                onClick={() => setShowUpdateModal(true)}
+                title={t('tabAbout')}
+                onClick={() => setActiveTab('about')}
               >
                 {snapshot.update.hasUpdate && <span className="update-dot" />}
                 v{snapshot.update.currentVersion}
@@ -441,10 +440,20 @@ export const App: React.FC = () => {
           >
             {t('tabProjects')}
           </button>
+          <button
+            className={`tab-btn ${activeTab === 'about' ? 'active' : ''}`}
+            onClick={() => setActiveTab('about')}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            {t('tabAbout')}
+            {snapshot?.update.hasUpdate && snapshot.update.status !== 'updated' && (
+              <span className="update-dot" />
+            )}
+          </button>
         </div>
       </div>
 
-      {snapshot?.update.hasUpdate && snapshot.update.status !== 'updated' && snapshot.update.latestVersion && (
+      {snapshot?.update.hasUpdate && snapshot.update.status !== 'updated' && snapshot.update.latestVersion && activeTab !== 'about' && (
         <div className="banner banner-info">
           <span>{t('updateAvailableBanner', { version: snapshot.update.latestVersion })}</span>
           <div style={{ display: 'flex', gap: 6 }}>
@@ -455,8 +464,8 @@ export const App: React.FC = () => {
             >
               {applyingUpdate ? t('updateUpdating') : t('updateApplyNow')}
             </button>
-            <button className="btn btn-sm" onClick={() => setShowUpdateModal(true)}>
-              {t('updateTitle')}
+            <button className="btn btn-sm" onClick={() => setActiveTab('about')}>
+              {t('tabAbout')}
             </button>
           </div>
         </div>
@@ -494,7 +503,7 @@ export const App: React.FC = () => {
           onDeleteSkill={handleDeleteSkill}
           onTogglePlugin={handleTogglePlugin}
         />
-      ) : (
+      ) : activeTab === 'projects' ? (
         <ProjectsTab
           snapshot={snapshot}
           selectedProjectPath={selectedProjectPath}
@@ -508,20 +517,17 @@ export const App: React.FC = () => {
           onDeleteProjectMcp={handleDeleteProjectMcp}
           onDeleteProjectSkill={handleDeleteProjectSkill}
         />
-      )}
-
-      {showUpdateModal && snapshot && (
-        <UpdateModal
-          update={snapshot.update}
+      ) : (
+        <AboutTab
+          snapshot={snapshot}
           checking={checkingUpdate}
           updating={applyingUpdate}
           canOpenLinks={Boolean(clientRef.current?.canOpenLinks())}
           t={t}
-          onClose={() => setShowUpdateModal(false)}
           onCheckNow={handleCheckUpdate}
           onApplyUpdate={handleApplyUpdate}
           onToggleSetting={handleToggleUpdateSetting}
-          onOpenReleaseLink={(url) => void clientRef.current?.openLink(url)}
+          onOpenLink={(url) => void clientRef.current?.openLink(url)}
         />
       )}
     </div>

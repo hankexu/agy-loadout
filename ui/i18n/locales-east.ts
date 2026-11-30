@@ -10,6 +10,7 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     refreshing: '刷新中...',
     tabGlobal: '全局管理',
     tabProjects: '项目配置',
+    tabAbout: '关于',
     close: '关闭',
     loadingConfig: '正在加载配置...',
     langAuto: '自动',
@@ -116,6 +117,12 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     updateReleaseNotes: '更新日志',
     updateViewRelease: '查看 GitHub Release',
     updateLastChecked: '上次检查',
+
+    aboutAuthor: '作者',
+    aboutRepo: 'GitHub 仓库',
+    aboutLicense: '开源协议',
+    aboutOpenGithub: '打开 GitHub',
+    aboutPaths: '本地配置目录',
   },
 
   'zh-TW': {
@@ -127,6 +134,7 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     refreshing: '更新中...',
     tabGlobal: '全域管理',
     tabProjects: '專案設定',
+    tabAbout: '關於',
     close: '關閉',
     loadingConfig: '正在載入設定...',
     langAuto: '自動',
@@ -233,6 +241,12 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     updateReleaseNotes: '更新日誌',
     updateViewRelease: '檢視 GitHub Release',
     updateLastChecked: '上次檢查',
+
+    aboutAuthor: '作者',
+    aboutRepo: 'GitHub 倉庫',
+    aboutLicense: '開源授權',
+    aboutOpenGithub: '開啟 GitHub',
+    aboutPaths: '本機設定目錄',
   },
 
   en: {
@@ -244,6 +258,7 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     refreshing: 'Refreshing...',
     tabGlobal: 'Global',
     tabProjects: 'Projects',
+    tabAbout: 'About',
     close: 'Close',
     loadingConfig: 'Loading configuration...',
     langAuto: 'Auto',
@@ -354,6 +369,12 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     updateReleaseNotes: 'Release Notes',
     updateViewRelease: 'View on GitHub',
     updateLastChecked: 'Last checked',
+
+    aboutAuthor: 'Author',
+    aboutRepo: 'GitHub Repository',
+    aboutLicense: 'License',
+    aboutOpenGithub: 'Open GitHub',
+    aboutPaths: 'Local Config Directories',
   },
 
   ja: {
@@ -365,6 +386,7 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     refreshing: '更新中...',
     tabGlobal: 'グローバル管理',
     tabProjects: 'プロジェクト設定',
+    tabAbout: 'について',
     close: '閉じる',
     loadingConfig: '設定を読み込み中...',
     langAuto: '自動',
@@ -474,6 +496,12 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     updateReleaseNotes: 'リリースノート',
     updateViewRelease: 'GitHub で見る',
     updateLastChecked: '最終確認',
+
+    aboutAuthor: '作者',
+    aboutRepo: 'GitHub リポジトリ',
+    aboutLicense: 'ライセンス',
+    aboutOpenGithub: 'GitHub を開く',
+    aboutPaths: 'ローカル設定パス',
   },
 
   ko: {
@@ -485,6 +513,7 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     refreshing: '새로고침 중...',
     tabGlobal: '전역 관리',
     tabProjects: '프로젝트 설정',
+    tabAbout: '정보',
     close: '닫기',
     loadingConfig: '설정을 불러오는 중...',
     langAuto: '자동',
@@ -594,5 +623,11 @@ export const LOCALES_EAST: Record<'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko', Messag
     updateReleaseNotes: '릴리스 노트',
     updateViewRelease: 'GitHub에서 보기',
     updateLastChecked: '마지막 확인',
+
+    aboutAuthor: '작성자',
+    aboutRepo: 'GitHub 저장소',
+    aboutLicense: '라이선스',
+    aboutOpenGithub: 'GitHub 열기',
+    aboutPaths: '로컬 설정 경로',
   },
 };

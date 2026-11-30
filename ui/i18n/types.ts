@@ -40,6 +40,7 @@ export interface Messages {
   refreshing: string;
   tabGlobal: string;
   tabProjects: string;
+  tabAbout: string;
   close: string;
   loadingConfig: string;
   langAuto: string;
@@ -149,4 +150,11 @@ export interface Messages {
   updateReleaseNotes: string;
   updateViewRelease: string;
   updateLastChecked: string;
+
+  // About
+  aboutAuthor: string;
+  aboutRepo: string;
+  aboutLicense: string;
+  aboutOpenGithub: string;
+  aboutPaths: string;
 }
