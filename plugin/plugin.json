@@ -1,7 +1,7 @@
 {
   "name": "agy-loadout",
   "displayName": "AGY Loadout",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Manage global and per-project MCP Servers, Skills, and Plugins in Antigravity with zero context overhead.",
   "author": {
     "name": "hankexu",

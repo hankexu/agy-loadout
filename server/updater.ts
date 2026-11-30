@@ -6,7 +6,7 @@ import type { UpdateInfo } from '../shared/types.js';
 import { atomicWriteJson, readJsonSafe } from './fs-utils.js';
 
 export const DEFAULT_REPO_SLUG = 'hankexu/agy-loadout';
-export const FALLBACK_VERSION = '0.2.0';
+export const FALLBACK_VERSION = '0.2.1';
 const CHECK_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 export interface PersistedUpdateState {
@@ -158,35 +158,15 @@ export class PluginUpdater {
 
     this.lastError = undefined;
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
-      const res = await fetch(this.releaseApiUrl, {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'User-Agent': `agy-loadout/${this.getCurrentVersion()}`,
-        },
-        signal: controller.signal,
-      }).finally(() => clearTimeout(timer));
-
-      if (!res.ok) {
-        throw new Error(`GitHub API returned HTTP ${res.status}`);
-      }
-
-      const data = (await res.json()) as {
-        tag_name?: string;
-        html_url?: string;
-        body?: string;
-        published_at?: string;
-      };
-
-      const latestVersion = (data.tag_name || '').trim().replace(/^v/i, '') || null;
+      const resolved = await this.fetchLatestReleaseMeta();
+      const latestVersion = resolved.latestVersion;
       const nowIso = new Date().toISOString();
 
       this.writeState({
         latestVersion,
-        releaseUrl: data.html_url || `https://github.com/${this.repoSlug}/releases`,
-        releaseNotes: typeof data.body === 'string' ? data.body.slice(0, 4000) : '',
-        publishedAt: data.published_at || null,
+        releaseUrl: resolved.releaseUrl || `https://github.com/${this.repoSlug}/releases`,
+        releaseNotes: resolved.releaseNotes,
+        publishedAt: resolved.publishedAt,
         checkedAt: nowIso,
       });
 
@@ -204,6 +184,81 @@ export class PluginUpdater {
       this.lastError = err instanceof Error ? err.message : String(err);
       return this.getUpdateInfo();
     }
+  }
+
+  private async fetchLatestReleaseMeta(): Promise<{
+    latestVersion: string | null;
+    releaseUrl: string;
+    releaseNotes: string;
+    publishedAt: string | null;
+  }> {
+    const apiHeaders: Record<string, string> = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': `agy-loadout/${this.getCurrentVersion()}`,
+    };
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+    if (token) {
+      apiHeaders.Authorization = `Bearer ${token}`;
+    }
+
+    // 1. Try GitHub REST API first (provides full release notes & published date)
+    let apiError: Error | null = null;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(this.releaseApiUrl, {
+        headers: apiHeaders,
+        signal: controller.signal,
+      }).finally(() => clearTimeout(timer));
+
+      if (res.ok) {
+        const data = (await res.json()) as {
+          tag_name?: string;
+          html_url?: string;
+          body?: string;
+          published_at?: string;
+        };
+        const latestVersion = (data.tag_name || '').trim().replace(/^v/i, '') || null;
+        return {
+          latestVersion,
+          releaseUrl: data.html_url || `https://github.com/${this.repoSlug}/releases`,
+          releaseNotes: typeof data.body === 'string' ? data.body.slice(0, 4000) : '',
+          publishedAt: data.published_at || null,
+        };
+      }
+      apiError = new Error(`GitHub API returned HTTP ${res.status}`);
+    } catch (err: unknown) {
+      apiError = err instanceof Error ? err : new Error(String(err));
+    }
+
+    // 2. Fallback: GitHub web /releases/latest redirect (no API rate limit!)
+    const webLatestUrl = `https://github.com/${this.repoSlug}/releases/latest`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const webRes = await fetch(webLatestUrl, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: {
+        'User-Agent': `agy-loadout/${this.getCurrentVersion()}`,
+      },
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timer));
+
+    const location = webRes.headers.get('location') || webRes.url || '';
+    const tagMatch = location.match(/\/releases\/tag\/([^/?#]+)/i);
+    if (tagMatch && tagMatch[1]) {
+      const rawTag = decodeURIComponent(tagMatch[1]);
+      return {
+        latestVersion: rawTag.replace(/^v/i, ''),
+        releaseUrl: location.startsWith('http')
+          ? location
+          : `https://github.com/${this.repoSlug}/releases/tag/${rawTag}`,
+        releaseNotes: '',
+        publishedAt: null,
+      };
+    }
+
+    throw apiError || new Error(`Unable to determine latest release from ${webLatestUrl}`);
   }
 
   async applyUpdate(): Promise<UpdateInfo> {

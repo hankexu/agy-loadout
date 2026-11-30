@@ -46,7 +46,7 @@ function loadAppHtml(): string {
 const store = new LoadoutStore({ dataDir: parseDataDirArg() });
 
 const server = new Server(
-  { name: 'agy-loadout', version: '0.2.0' },
+  { name: 'agy-loadout', version: '0.2.1' },
   {
     capabilities: {
       tools: {},
