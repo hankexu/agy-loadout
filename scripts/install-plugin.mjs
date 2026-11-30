@@ -19,7 +19,6 @@ if (!fs.existsSync(distServer) || !fs.existsSync(distHtml)) {
   process.exit(1);
 }
 
-fs.mkdirSync(path.join(targetDir, 'bin'), { recursive: true });
 fs.mkdirSync(path.join(targetDir, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(targetDir, 'dist'), { recursive: true });
 
@@ -28,19 +27,35 @@ fs.copyFileSync(
   path.join(targetDir, 'plugin.json'),
 );
 fs.copyFileSync(
-  path.join(repoRoot, 'plugin', 'mcp_config.json'),
-  path.join(targetDir, 'mcp_config.json'),
-);
-fs.copyFileSync(
   path.join(repoRoot, 'plugin', 'assets', 'logo.svg'),
   path.join(targetDir, 'assets', 'logo.svg'),
 );
-
-const startShTarget = path.join(targetDir, 'bin', 'start.sh');
-fs.copyFileSync(path.join(repoRoot, 'plugin', 'bin', 'start.sh'), startShTarget);
-fs.chmodSync(startShTarget, 0o755);
-
 fs.copyFileSync(distServer, path.join(targetDir, 'dist', 'server.mjs'));
 fs.copyFileSync(distHtml, path.join(targetDir, 'dist', 'app.html'));
+
+if (process.platform === 'win32') {
+  const winConfig = {
+    mcpServers: {
+      loadout: {
+        command: 'node',
+        args: ['${PLUGIN_ROOT}/dist/server.mjs', '--data-dir=${PLUGIN_DATA}'],
+      },
+    },
+  };
+  fs.writeFileSync(
+    path.join(targetDir, 'mcp_config.json'),
+    `${JSON.stringify(winConfig, null, 2)}\n`,
+    'utf8',
+  );
+} else {
+  fs.mkdirSync(path.join(targetDir, 'bin'), { recursive: true });
+  fs.copyFileSync(
+    path.join(repoRoot, 'plugin', 'mcp_config.json'),
+    path.join(targetDir, 'mcp_config.json'),
+  );
+  const startShTarget = path.join(targetDir, 'bin', 'start.sh');
+  fs.copyFileSync(path.join(repoRoot, 'plugin', 'bin', 'start.sh'), startShTarget);
+  fs.chmodSync(startShTarget, 0o755);
+}
 
 console.log(`Installed agy-loadout plugin to ${targetDir}`);

@@ -54,7 +54,7 @@ Antigravity 原生规则规定：全局目录中的配置会对所有项目生�
 
 ## 安装与卸载
 
-> 环境要求：已安装 Antigravity，且本机已安装 `git` 与 Node.js `>= 20`。
+> 环境要求：已安装 Antigravity 与 Node.js `>= 20`。一键安装脚本默认直接下载 Release 预构建包，**无需 `git`、`npm install` 或管理员权限**（Windows 原生调用 `node`，无需 Git Bash）。
 
 ### 方式一：直接发给 Antigravity Agent 自动安装（推荐）
 

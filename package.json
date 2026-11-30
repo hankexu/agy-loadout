@@ -16,6 +16,7 @@
     "build": "npm run build:ui && npm run build:server",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "package:release": "npm run build && node scripts/package-release.mjs",
     "install:plugin": "npm run build && node scripts/install-plugin.mjs"
   },
   "dependencies": {

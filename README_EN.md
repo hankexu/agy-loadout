@@ -54,7 +54,7 @@ In Antigravity, global customizations always apply to all projects and cannot be
 
 ## Installation & Uninstall
 
-> Prerequisites: Antigravity installed, plus `git` and Node.js `>= 20`.
+> Prerequisites: Antigravity and Node.js `>= 20`. One-line installers download prebuilt Release bundles by default — **no `git`, `npm install`, admin rights, or Windows Git Bash required**.
 
 ### Option 1: Ask your Antigravity Agent (Recommended)
 
